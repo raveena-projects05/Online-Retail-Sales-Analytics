@@ -1,0 +1,18 @@
+Metric,Value
+Original rows,541909
+Exact duplicate rows,5268
+Rows after deduplication,536641
+Missing CustomerID,135037
+Missing Description,1454
+Cancellation rows,9251
+"Return rows (negative quantity, non-cancellation)",1336
+Non-positive UnitPrice rows,2512
+Valid sales rows,524878
+Valid sales revenue,10642110.8
+Net revenue after cancellations and returns,9748131.07
+Distinct valid invoices,19960
+Units sold,5572420
+Identified customers,4338
+Repeat customers,2845
+One-time customers,1493
+Average order value,533.17

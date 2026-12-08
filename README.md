@@ -1,39 +1,56 @@
-# Online Retail Sales Analytics — Oracle SQL Project
+# Online Retail Sales Analytics (Oracle SQL + Python)
 
-## Project overview
-An end-to-end retail transaction analytics project using Oracle SQL and the Online Retail dataset. It covers data import, cleaning, transaction classification, KPI reporting, sales trends, product/customer analysis, and data-quality checks.
+Analysis of 541,909 online retail transactions from December 2010 to 9 December 2011.
 
-## Dataset
-Source CSV extracted from `online_retail.csv` in the uploaded archive. The dataset contains 541,909 rows before cleaning and these fields: InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country.
+## Questions answered
+- How much revenue did the business make, and how did it change by month?
+- Which countries and products bring in the most revenue?
+- How many customers buy more than once?
+- How good is the data (duplicates, missing values, cancellations)?
 
-## Key analysis results (calculated from the supplied CSV)
-- Revenue from valid positive sales: £10,642,110.80
-- Valid sales invoices: 19,960
-- Units sold: 5,572,420
-- Identified customers: 4,338
-- Average order value: £533.17
-- Exact duplicate rows identified: 5,268
-- Missing CustomerID values after deduplication: 135,037
+## Key results
+| Metric | Value |
+|---|---|
+| Valid sales revenue (before cancellations) | £10,642,110.80 |
+| Net revenue (after cancellations and returns) | £9,748,131.07 |
+| Distinct sales invoices | 19,960 |
+| Average order value | £533.17 |
+| Identified customers | 4,338 |
+| Repeat customers | 2,845 (about 66%) |
+| Exact duplicate rows removed | 5,268 |
 
-## Project structure
-- `online_retail_analytics_oracle.sql` — Oracle SQL setup and 23 analysis/validation sections.
-- `sample_clean_sales_1000_rows.csv` — sample of the valid sales view.
-- `data_quality_and_kpis.csv` — quality checks and headline KPIs.
-- `monthly_sales.csv`, `country_sales.csv`, `top_20_products.csv`, `top_20_customers.csv` — analysis outputs.
-- `monthly_revenue.png`, `top_countries.png` — charts.
-- `project_report.docx` — concise project report.
+- The United Kingdom contributes 84.6% of sales revenue.
+- November 2011 was the strongest month (about £1.50M).
+- December 2011 has only 9 days of data, so do not compare it with full months.
 
-## How to run in Oracle SQL Developer
-1. Create/open an Oracle schema where you have permission to create tables and views.
-2. Open `online_retail_analytics_oracle.sql` and run only the `CREATE TABLE online_retail_stg` statement first.
-3. Right-click `ONLINE_RETAIL_STG` → **Import Data**. Select the extracted CSV file and map the eight columns in source order. Import as text columns as defined in the staging table.
-4. Run the remaining SQL sections in order. If your CSV date format differs, inspect `InvoiceDate` values and adjust the `TO_DATE` formats in the typed-table statement.
-5. Review the KPI and validation results against the CSV outputs. Save screenshots of Oracle SQL Developer results for a portfolio.
+![Monthly revenue](images/monthly_revenue.png)
+![Top countries](images/top_countries.png)
 
-## Important integrity note
-The CSV analysis and project files are prepared. The SQL script has **not** been executed against your Oracle database in this workspace. Run it in Oracle SQL Developer and verify the results before stating on a resume that Oracle execution was completed. The SQL uses Oracle 12.2+ conversion syntax (`DEFAULT NULL ON CONVERSION ERROR`) and `FETCH FIRST` row limiting.
+## Cleaning rules
+1. Convert text columns to numbers and dates.
+2. Remove exact duplicate rows.
+3. A valid sale is not a cancellation (invoice starting with "C"), has quantity > 0 and unit price > 0.
+4. Postage and manual entries (DOT, POST, M) are left out of the product ranking only.
 
-## Resume bullet (use after you personally run and validate the SQL)
-**Online Retail Sales Analytics | Oracle SQL, Data Cleaning, Business Analysis**
-- Built an Oracle SQL analytics workflow to clean and analyze retail transactions, classify sales/returns/cancellations, and report revenue, order, customer, product, and country-level KPIs.
-- Analyzed monthly revenue trends, customer repeat-purchase behavior, top products, and market contribution; documented data-quality checks and business insights.
+## Limitations
+- Sales revenue includes some large orders that were later cancelled (for example "PAPER CRAFT, LITTLE BIRDIE"), so also look at net revenue.
+- 135,037 rows have no CustomerID, so customer analysis covers identified customers only.
+
+## Folders
+- `sql/` Oracle SQL script
+- `scripts/` Python script that creates the CSVs and charts
+- `outputs/` summary CSV files
+- `images/` charts
+- `data/` raw dataset (zipped)
+
+## How to run
+**Python:** `pip install pandas matplotlib`, then `python scripts/make_outputs.py` from the project folder.
+
+**Oracle SQL Developer (12.2 or later):**
+1. Unzip `data/online_retail.zip`.
+2. In `sql/online_retail_analytics_oracle.sql`, run the `CREATE TABLE online_retail_stg` statement.
+3. Right-click the table, choose Import Data, and map the 8 columns in order.
+4. Run the rest of the script.
+
+## Data source
+Online Retail dataset, UCI Machine Learning Repository (CC BY 4.0).
